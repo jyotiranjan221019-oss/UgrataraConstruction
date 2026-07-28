@@ -1,0 +1,65 @@
+﻿@model UgrataraConstruction.Models.QuoteRequest
+
+@{
+    ViewData["Title"] = "Quote Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>QuoteDetails</title>
+</head>
+<body>
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Quote Request Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="220">Customer Name</th>
+                    <td>@Model.FirstName @Model.LastName</td>
+                </tr>
+
+                <tr>
+                    <th>Phone Number</th>
+                    <td>@Model.Phone</td>
+                </tr>
+
+                <tr>
+                    <th>Requested Service</th>
+                    <td>@Model.Service</td>
+                </tr>
+
+                <tr>
+                    <th>Message</th>
+                    <td>@Model.Message</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        <span class="badge bg-warning">
+                            @Model.Status
+                        </span>
+                    </td>
+                </tr>
+
+            </table>
+
+            <a asp-action="Quotes" class="btn btn-secondary">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Contact Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model UgrataraConstruction.Models.Contact
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ContactDetails</title>
+</head>
+<body>
+            
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+        <h4>Contact Details</h4>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th width="200">Name</th>
+                <td>@Model.YourName</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>@Model.YourEmail</td>
+            </tr>
+
+            <tr>
+                <th>Subject</th>
+                <td>@Model.Subject</td>
+            </tr>
+
+            <tr>
+                <th>Message</th>
+                <td>@Model.YourMessage</td>
+            </tr>
+
+        </table>
+
+        <a asp-action="Contacts" class="btn btn-secondary">
+            <i class="fa fa-arrow-left"></i> Back
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
