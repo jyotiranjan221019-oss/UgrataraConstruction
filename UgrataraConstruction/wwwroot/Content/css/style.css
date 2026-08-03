@@ -10247,39 +10247,8 @@ textarea.form-control {
     background: #f8f8f8; }
 
 
+  /*Whatsapp Call*/
 
-/*.floating-contact {
-    position: fixed !important;
-    right: 20px !important;
-    bottom: 20px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 15px !important;
-    z-index: 99999 !important;
-}
-
-.whatsapp-btn,
-.call-btn {
-    width: 60px !important;
-    height: 60px !important;
-    border-radius: 50% !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    color: #fff !important;
-    text-decoration: none !important;
-    font-size: 28px !important;
-}
-
-.whatsapp-btn {
-    background: #25D366 !important;
-}
-
-.call-btn {
-    background: #ff5722 !important;
-}*/
-
-/* Floating Contact */
 .floating-contact {
     position: fixed;
     right: 25px;
@@ -10391,3 +10360,52 @@ textarea.form-control {
             display: none;
         }
 }
+
+/*Brands We Work With*/
+.partner-section {
+    padding: 60px 0;
+    text-align: center;
+    background: #fff;
+}
+
+    .partner-section h2 {
+        font-size: 40px;
+        font-weight: bold;
+        margin-bottom: 40px;
+    }
+
+.logo-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.logo-track {
+    display: flex;
+    align-items: center;
+    width: calc(220px * 20);
+    animation: scroll 30s linear infinite;
+}
+
+    .logo-track img {
+        width: 180px;
+        height: 100px;
+        object-fit: contain;
+        margin: 0 20px;
+        background: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-220px * 10));
+    }
+}
+
+
