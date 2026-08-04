@@ -10409,3 +10409,34 @@ textarea.form-control {
 }
 
 
+/* ===============================
+   SMART STICKY NAVBAR
+================================= */
+
+#ftco-navbar {
+    transition: all .4s ease;
+}
+
+    #ftco-navbar.scrolled {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #07162f !important;
+        box-shadow: 0 5px 20px rgba(0,0,0,.15);
+        animation: slideDown .45s ease;
+        z-index: 9999;
+    }
+
+@keyframes slideDown {
+
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/*INDEX carousel*/

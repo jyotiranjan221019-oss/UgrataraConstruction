@@ -89,44 +89,70 @@
 	});
 
 	// scroll
-	var scrollWindow = function() {
-		$(window).scroll(function(){
-			var $w = $(this),
-					st = $w.scrollTop(),
-					navbar = $('.ftco_navbar'),
-					sd = $('.js-scroll-wrap');
+
+	var scrollWindow = function () {
+
+		$(window).scroll(function () {
+
+			var st = $(this).scrollTop();
+
+			var navbar = $("#ftco-navbar");
 
 			if (st > 150) {
-				if ( !navbar.hasClass('scrolled') ) {
-					navbar.addClass('scrolled');	
+
+				if (!navbar.hasClass("scrolled")) {
+					navbar.addClass("scrolled");
 				}
-			} 
-			if (st < 150) {
-				if ( navbar.hasClass('scrolled') ) {
-					navbar.removeClass('scrolled sleep');
-				}
-			} 
-			if ( st > 350 ) {
-				if ( !navbar.hasClass('awake') ) {
-					navbar.addClass('awake');	
-				}
-				
-				if(sd.length > 0) {
-					sd.addClass('sleep');
-				}
+
+			} else {
+
+				navbar.removeClass("scrolled");
+
 			}
-			if ( st < 350 ) {
-				if ( navbar.hasClass('awake') ) {
-					navbar.removeClass('awake');
-					navbar.addClass('sleep');
-				}
-				if(sd.length > 0) {
-					sd.removeClass('sleep');
-				}
-			}
+
 		});
+
 	};
+
 	scrollWindow();
+	//var scrollWindow = function() {
+	//	$(window).scroll(function(){
+	//		var $w = $(this),
+	//				st = $w.scrollTop(),
+	//				navbar = $('.ftco_navbar'),
+	//				sd = $('.js-scroll-wrap');
+
+	//		if (st > 150) {
+	//			if ( !navbar.hasClass('scrolled') ) {
+	//				navbar.addClass('scrolled');	
+	//			}
+	//		} 
+	//		if (st < 150) {
+	//			if ( navbar.hasClass('scrolled') ) {
+	//				navbar.removeClass('scrolled sleep');
+	//			}
+	//		} 
+	//		if ( st > 350 ) {
+	//			if ( !navbar.hasClass('awake') ) {
+	//				navbar.addClass('awake');	
+	//			}
+				
+	//			if(sd.length > 0) {
+	//				sd.addClass('sleep');
+	//			}
+	//		}
+	//		if ( st < 350 ) {
+	//			if ( navbar.hasClass('awake') ) {
+	//				navbar.removeClass('awake');
+	//				navbar.addClass('sleep');
+	//			}
+	//			if(sd.length > 0) {
+	//				sd.removeClass('sleep');
+	//			}
+	//		}
+	//	});
+	//};
+	//scrollWindow();
 
 
 	
@@ -233,3 +259,38 @@
 
 })(jQuery);
 
+let lastScrollTop = 0;
+const navbar = document.querySelector(".custom-navbar");
+
+window.addEventListener("scroll", function () {
+
+	let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+	if (currentScroll > 150) {
+
+		navbar.classList.add("sticky");
+		document.body.classList.add("sticky-padding");
+
+		if (currentScroll > lastScrollTop) {
+			// Scrolling Down
+			navbar.classList.remove("show");
+			navbar.classList.add("hide");
+		} else {
+			// Scrolling Up
+			navbar.classList.remove("hide");
+			navbar.classList.add("show");
+		}
+
+	} else {
+
+		navbar.classList.remove("sticky");
+		navbar.classList.remove("hide");
+		navbar.classList.remove("show");
+		document.body.classList.remove("sticky-padding");
+	}
+
+	lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+});
+
+
+/*--------------------------*/
